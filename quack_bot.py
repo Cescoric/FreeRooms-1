@@ -256,7 +256,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif query.data.startswith("slot_"):
         slot = int(query.data.split("_")[1]) #target time slot
         t = int(query.data[-1]) #target day (0:today, 1:tomorrow)
-        FreeInSlot = FreeRooms.check_by_slot(slot, RotBuf[0])
+        FreeInSlot = FreeRooms.check_by_slot(slot, RotBuf[t])
         if FreeInSlot != []:
             txt = []
             for key, group in groupby(FreeInSlot, key=lambda r: ''.join(filter(str.isalpha, r.rstrip(',')))):
