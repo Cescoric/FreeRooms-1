@@ -19,6 +19,7 @@ def start():
     global driver
     options = Options()
     options.add_argument("--headless=new") #to hide chrome 
+    options.add_argument("--window-size=1920,1080")
     options.add_argument("--log-level=3") #to block info and waring outputs
     options.add_experimental_option('excludeSwitches', ['enable-logging']) #to block info and waring outputs
     driver = webdriver.Chrome(options=options)
